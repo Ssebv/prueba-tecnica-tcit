@@ -7,5 +7,6 @@ services:
       - .:/workspaces/prueba-tecnica-tcit:cached
     environment:
       DATABASE_URL: postgres://tcit:tcit@db:5432/posts
+      DEV_HOST: '::'
     depends_on:
       - db

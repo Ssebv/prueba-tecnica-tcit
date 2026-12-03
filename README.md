@@ -41,6 +41,8 @@ Funciona igual en macOS, Linux y Windows (con Docker Desktop). La API ya trae la
 
 Con el botón **Abrir en GitHub Codespaces** de arriba se abre el proyecto en el navegador con Node y PostgreSQL listos. Al terminar de cargar se levantan la API y la web, y se abre la página sola.
 
+Si la página responde con error 401, en la pestaña **Ports** de VS Code cambiar la visibilidad del puerto 5173 a **Public** (clic derecho → Port Visibility → Public).
+
 ## Pruebas
 
 ```bash
