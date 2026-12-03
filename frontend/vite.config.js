@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
+    // Permite abrir la web desde GitHub Codespaces.
+    allowedHosts: ['.app.github.dev'],
     proxy: { '/api': 'http://localhost:3001' },
   },
 });

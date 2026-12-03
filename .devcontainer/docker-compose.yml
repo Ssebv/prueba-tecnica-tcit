@@ -1,0 +1,11 @@
+# Se combina con el docker-compose.yml de la raíz: las rutas son relativas a la raíz del repo.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/javascript-node:24-bookworm
+    command: sleep infinity
+    volumes:
+      - .:/workspaces/prueba-tecnica-tcit:cached
+    environment:
+      DATABASE_URL: postgres://tcit:tcit@db:5432/posts
+    depends_on:
+      - db
