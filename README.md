@@ -4,6 +4,22 @@
 
 Aplicación para gestionar posts: React + Redux en el frontend, API JSON en Node.js (Express) y PostgreSQL.
 
+![Captura de la app](docs/captura.png)
+
+## Cómo lo hice
+
+La app permite crear, listar y eliminar posts, y filtrarlos por nombre. El front está hecho con React y Redux Toolkit, y el back con Express y PostgreSQL (la base corre en Docker).
+
+Algunas cosas que tuve en cuenta:
+
+- La lista de posts se pide una sola vez al cargar la página. El thunk revisa si ya se pidió antes de llamar a la API, así que tampoco se duplica con el StrictMode de React.
+- El filtro es local: filtra lo que ya está cargado en Redux, no vuelve a llamar a la API. Se aplica con el botón Buscar, igual que en el diseño.
+- Al crear o eliminar no recargo la lista entera. La API devuelve el post creado o eliminado y con eso actualizo el estado.
+- En la base las columnas van en snake_case (`created_at`), pero la API responde en camelCase (`createdAt`).
+- Nombre y descripción son obligatorios. Si falta algo, la API responde 400 y el mensaje se muestra en la página.
+- Las consultas SQL usan parámetros (`$1`, `$2`) para evitar inyección SQL.
+- Las pruebas usan un repositorio falso, así que corren sin base de datos (también en la CI).
+
 ## Estructura
 
 ```
