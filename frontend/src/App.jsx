@@ -1,25 +1,25 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchHealth } from './store/healthSlice.js';
+import { fetchPosts } from './store/postsSlice.js';
+import PostFilter from './components/PostFilter.jsx';
+import PostList from './components/PostList.jsx';
+import PostForm from './components/PostForm.jsx';
 
 export default function App() {
   const dispatch = useDispatch();
-  const { status, message, database } = useSelector((state) => state.health);
+  const error = useSelector((state) => state.posts.error);
 
   useEffect(() => {
-    dispatch(fetchHealth());
+    dispatch(fetchPosts());
   }, [dispatch]);
 
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem' }}>
-      <h1>Posts · TCIT</h1>
-      {status === 'loading' && <p>Conectando con la API…</p>}
-      {status === 'failed' && <p>No se pudo conectar con la API.</p>}
-      {status === 'succeeded' && (
-        <p>
-          {message} — base de datos: <strong>{database}</strong>
-        </p>
-      )}
+    <main>
+      <h1>Posts</h1>
+      <PostFilter />
+      <PostList />
+      <PostForm />
+      {error && <p className="error">{error}</p>}
     </main>
   );
 }

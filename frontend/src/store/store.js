@@ -1,6 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
-import healthReducer from './healthSlice.js';
+import postsReducer from './postsSlice.js';
 
-export const store = configureStore({
-  reducer: { health: healthReducer },
-});
+export function createStore() {
+  return configureStore({
+    reducer: { posts: postsReducer },
+  });
+}
+
+export const store = createStore();
